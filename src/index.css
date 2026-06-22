@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Founder OS — Design tokens
+   One neutral spine + one iris accent. Semantic color is used
+   only where it carries meaning (health, money, deadlines).
+   ============================================================ */
+@layer base {
+  :root {
+    /* Surfaces */
+    --canvas: 40 30% 99%;
+    --surface: 0 0% 100%;
+    --surface-2: 252 20% 98%;
+    --surface-3: 250 16% 95%;
+    --overlay: 0 0% 100%;
+
+    /* Lines & ink */
+    --line: 250 16% 91%;
+    --line-strong: 250 14% 84%;
+    --ink: 252 24% 11%;
+    --ink-2: 250 9% 38%;
+    --ink-3: 250 7% 55%;
+    --ink-inverse: 0 0% 100%;
+
+    /* Brand accent — iris */
+    --accent: 252 83% 60%;
+    --accent-soft: 252 100% 97%;
+    --accent-ink: 252 72% 47%;
+
+    /* Semantic */
+    --positive: 158 68% 37%;
+    --positive-soft: 152 56% 94%;
+    --warning: 32 92% 46%;
+    --warning-soft: 40 94% 92%;
+    --critical: 352 74% 53%;
+    --critical-soft: 352 90% 96%;
+    --info: 214 84% 54%;
+    --info-soft: 214 92% 95%;
+
+    /* Elevation — soft, layered, low-contrast */
+    --shadow-xs: 0 1px 2px -1px hsl(252 30% 20% / 0.08);
+    --shadow-sm: 0 1px 2px hsl(252 30% 20% / 0.05),
+      0 2px 6px -2px hsl(252 30% 20% / 0.08);
+    --shadow-md: 0 2px 4px hsl(252 30% 20% / 0.05),
+      0 8px 18px -6px hsl(252 30% 20% / 0.12);
+    --shadow-lg: 0 4px 8px hsl(252 30% 20% / 0.05),
+      0 18px 40px -12px hsl(252 30% 20% / 0.18);
+    --shadow-xl: 0 8px 16px hsl(252 30% 20% / 0.06),
+      0 32px 64px -16px hsl(252 30% 25% / 0.24);
+    --shadow-focus: 0 0 0 2px hsl(var(--canvas)), 0 0 0 4px hsl(var(--accent) / 0.55);
+  }
+
+  .dark {
+    --canvas: 250 16% 6%;
+    --surface: 250 13% 9%;
+    --surface-2: 250 11% 12%;
+    --surface-3: 250 10% 16%;
+    --overlay: 250 12% 11%;
+
+    --line: 250 9% 19%;
+    --line-strong: 250 8% 27%;
+    --ink: 250 24% 97%;
+    --ink-2: 250 10% 68%;
+    --ink-3: 250 8% 50%;
+    --ink-inverse: 250 24% 9%;
+
+    --accent: 252 92% 72%;
+    --accent-soft: 252 48% 19%;
+    --accent-ink: 252 96% 84%;
+
+    --positive: 158 62% 50%;
+    --positive-soft: 158 42% 15%;
+    --warning: 38 94% 58%;
+    --warning-soft: 38 52% 16%;
+    --critical: 352 82% 67%;
+    --critical-soft: 352 46% 18%;
+    --info: 214 90% 66%;
+    --info-soft: 214 48% 18%;
+
+    --shadow-xs: 0 1px 2px -1px hsl(0 0% 0% / 0.4);
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.3), 0 2px 6px -2px hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 2px 4px hsl(0 0% 0% / 0.3), 0 8px 18px -6px hsl(0 0% 0% / 0.5);
+    --shadow-lg: 0 4px 8px hsl(0 0% 0% / 0.3), 0 18px 40px -12px hsl(0 0% 0% / 0.6);
+    --shadow-xl: 0 8px 16px hsl(0 0% 0% / 0.4), 0 32px 64px -16px hsl(0 0% 0% / 0.7);
+    --shadow-focus: 0 0 0 2px hsl(var(--canvas)), 0 0 0 4px hsl(var(--accent) / 0.6);
+  }
+
+  * {
+    border-color: hsl(var(--line));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "cv05" 1, "ss01" 1;
+    overscroll-behavior-y: none;
+  }
+
+  /* Display type uses optical sizing for crisp large headings */
+  h1, h2, h3, .font-display {
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+
+  /* Numbers should never jitter as they change */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.22);
+  }
+
+  /* Focus rings — visible, accent-driven, only for keyboard users */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: 0.5rem;
+  }
+
+  /* Scrollbars — quiet until hovered */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--line-strong)) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--line-strong));
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--ink-3));
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* The default card surface used across the product */
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-sm;
+  }
+
+  .card-interactive {
+    @apply card transition-all duration-200 ease-spring hover:-translate-y-0.5 hover:shadow-md hover:border-line-strong;
+  }
+
+  /* Subtle grain/gradient field for hero surfaces */
+  .field {
+    background-image: radial-gradient(
+        120% 120% at 0% 0%,
+        hsl(var(--accent) / 0.1),
+        transparent 45%
+      ),
+      radial-gradient(
+        120% 120% at 100% 0%,
+        hsl(var(--info) / 0.08),
+        transparent 40%
+      );
+  }
+
+  /* Uppercase micro-labels used for section eyebrows */
+  .eyebrow {
+    @apply text-2xs font-semibold uppercase tracking-[0.14em] text-ink-3;
+  }
+
+  /* Keyboard hint chip */
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-line-strong bg-surface-2 px-1.5 font-mono text-2xs text-ink-2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Soft fade at the bottom of scrolling regions */
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 86%, transparent);
+    mask-image: linear-gradient(to bottom, black 86%, transparent);
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-surface-3;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--surface) / 0.6),
+      transparent
+    );
+    animation: shimmer 1.4s infinite;
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
